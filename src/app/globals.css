@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens extracted from github.com's Primer Brand system.
+ * See docs/design-reference.md for the mapping to the live site's CSS.
+ */
+@theme {
+  /* Color */
+  --color-canvas: #000000; /* page background (--base-color-scale-black-0) */
+  --color-canvas-subtle: #0f1511; /* footer background (gray-8) */
+  --color-surface: #0d1117; /* product UI mock panels */
+  --color-surface-2: #161b22; /* raised panels */
+  --color-fg: #ffffff; /* --brand-color-text-default */
+  --color-fg-muted: #a4aea6; /* --brand-color-text-muted (gray-2) */
+  --color-fg-subtle: #7c8980; /* gray-3 */
+  --color-hairline: #21262d; /* lp-Home divider override */
+  --color-edge: #353d37; /* --brand-color-border-default (gray-5) */
+  --color-edge-strong: #484f58; /* toggle borders */
+  --color-link: #78bafe; /* --brand-Link-color-accent (blue-2) */
+  --color-accent-green: #5fed83; /* green-2 — footer rule */
+  --color-green-emphasis: #08872b; /* green-5 — accent button */
+  --color-focus: #3094ff; /* blue-3 */
+  --color-accent-purple: #a371f7; /* accordion chevron */
+
+  /* Typography — Mona Sans via next/font */
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  --font-mono: var(--font-mona-mono), ui-monospace, SFMono-Regular, SF Mono,
+    Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Brand border radii */
+  --radius-brand-sm: 0.25rem; /* 4px */
+  --radius-brand-md: 0.5rem; /* 8px */
+  --radius-brand-lg: 1rem; /* 16px */
+  --radius-brand-xl: 1.5rem; /* 24px */
+
+  /* GitHub marketing breakpoints */
+  --breakpoint-sm: 34rem; /* 544px */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 63.25rem; /* 1012px */
+  --breakpoint-xl: 80rem; /* 1280px */
+  --breakpoint-2xl: 87.5rem; /* 1400px */
+
+  /* Motion */
+  --ease-brand-in-out: cubic-bezier(0.5, 0.16, 0.1, 1);
+  --ease-brand-out: cubic-bezier(0.12, 0.62, 0.12, 0.95);
+  --ease-brand-reveal: cubic-bezier(0.2, 0.4, 0.2, 1);
+}
+
+/*
+ * Brand type scale (Mona Sans variable weights).
+ * Sizes: mobile / ≥768px / ≥1012px, matching --brand-text-size-* tokens.
+ */
+@layer components {
+  .type-display {
+    /* --brand-text-size-1000, heading weight 1000 */
+    font-size: 2.5rem;
+    line-height: 1.1;
+    font-weight: 430;
+    text-wrap: balance;
+  }
+  .type-h2 {
+    /* --brand-text-size-800, heading weight 800 */
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 440;
+    text-wrap: balance;
+  }
+  .type-h3 {
+    /* --brand-text-size-600, heading weight 600 */
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 460;
+  }
+  .type-h4 {
+    /* --brand-text-size-400, heading weight 400 */
+    font-size: 1.25rem;
+    line-height: 1.4;
+    font-weight: 480;
+  }
+  .type-body {
+    /* --brand-text-size-300, weight 300 */
+    font-size: 1.125rem;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .type-ui {
+    /* --brand-text-size-200 */
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .type-meta {
+    /* --brand-text-size-100 */
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  @media (min-width: 48rem) {
+    .type-display {
+      font-size: 3.5rem;
+      line-height: 1.08;
+      font-weight: 440;
+    }
+    .type-h2 {
+      font-size: 2.5rem;
+    }
+    .type-h3 {
+      font-size: 1.75rem;
+    }
+  }
+  @media (min-width: 63.25rem) {
+    .type-display {
+      font-size: 4rem;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 430;
+    }
+    .type-h2 {
+      font-size: 3rem;
+      line-height: 1.18;
+    }
+    .type-h3 {
+      font-size: 2.125rem;
+    }
+    .type-h4 {
+      font-size: 1.375rem;
+    }
+  }
+
+  /* CTA email pill — mirrors .CtaFormControl-* from github.com */
+  .cta-field {
+    position: relative;
+  }
+  .cta-label {
+    position: absolute;
+    top: 13px;
+    left: 18px;
+    color: #24292fe6;
+    pointer-events: none;
+    transform-origin: 0 0;
+    transition: transform 0.3s var(--ease-brand-in-out);
+  }
+  .cta-field:focus-within .cta-label,
+  .cta-field:not(:has(input:placeholder-shown)) .cta-label {
+    transform: translateY(-11px) scale(0.78);
+  }
+  .cta-input::placeholder {
+    color: #24292f80;
+    opacity: 0;
+    transition: opacity 0.32s cubic-bezier(0.26, 0.06, 0.2, 1);
+  }
+  .cta-input:focus::placeholder {
+    opacity: 1;
+  }
+
+  /* Variable-font weights used by Primer Brand */
+  .fw-medium-brand {
+    font-weight: 500;
+  }
+  .fw-semibold-brand {
+    font-weight: 525;
+  }
+  .fw-bold-brand {
+    font-weight: 537;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-canvas);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: #78bafe66;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background: var(--color-fg);
+    color: var(--color-canvas);
+    border-radius: var(--radius-brand-sm);
+    font-weight: 500;
+    transition: top 0.2s var(--ease-brand-out);
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+@layer utilities {
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  /* Hide scrollbars on horizontal tab strips (`.Tabs-module` pattern) */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  /* Content container: --brand-Section-container-maxWidth + page gutters */
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 48rem) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 63.25rem) {
+    .container-page {
+      padding-inline: 3rem;
+    }
+  }
+  /* Edge-faded horizontal strip (marquee) */
+  .edge-fade-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+  }
+  /* Scroll reveal (mirrors .lp-Cta / .lp-SectionIntro is-visible).
+     Gated behind .js so content stays visible when JS is unavailable. */
+  .js .reveal-init {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s var(--ease-brand-reveal),
+      transform 0.8s var(--ease-brand-reveal);
+  }
+  .js .reveal-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal-init {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+  /* Marquee — .brand-LogoSuite-logobar-marquee */
+  .animate-marquee {
+    animation: marquee 36s linear infinite;
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .marquee-paused:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee {
+      animation: none;
+    }
+  }
+
+  /* Hero intro backdrop — .lp-Intro gradient + particle field */
+  .hero-backdrop {
+    background:
+      radial-gradient(
+        120% 90% at 50% -10%,
+        rgba(2, 2, 92, 0.55) 0%,
+        rgba(2, 2, 92, 0.18) 34%,
+        transparent 62%
+      ),
+      radial-gradient(
+        60% 40% at 80% 8%,
+        rgba(88, 100, 255, 0.12) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        50% 35% at 12% 12%,
+        rgba(150, 108, 255, 0.1) 0%,
+        transparent 70%
+      );
+  }
+  .hero-particles {
+    background-image: radial-gradient(
+        1.5px 1.5px at 12% 42%,
+        rgba(255, 255, 255, 0.5) 49%,
+        transparent 51%
+      ),
+      radial-gradient(1px 1px at 24% 68%, rgba(255, 255, 255, 0.3) 49%, transparent 51%),
+      radial-gradient(1px 1px at 32% 24%, rgba(255, 255, 255, 0.24) 49%, transparent 51%),
+      radial-gradient(2px 2px at 44% 78%, rgba(255, 255, 255, 0.22) 49%, transparent 51%),
+      radial-gradient(1px 1px at 52% 34%, rgba(255, 255, 255, 0.4) 49%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 62% 60%, rgba(255, 255, 255, 0.26) 49%, transparent 51%),
+      radial-gradient(1px 1px at 70% 18%, rgba(255, 255, 255, 0.32) 49%, transparent 51%),
+      radial-gradient(2px 2px at 78% 46%, rgba(255, 255, 255, 0.2) 49%, transparent 51%),
+      radial-gradient(1px 1px at 86% 70%, rgba(255, 255, 255, 0.34) 49%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 92% 28%, rgba(255, 255, 255, 0.28) 49%, transparent 51%),
+      radial-gradient(1px 1px at 8% 76%, rgba(255, 255, 255, 0.3) 49%, transparent 51%),
+      radial-gradient(1px 1px at 40% 8%, rgba(255, 255, 255, 0.24) 49%, transparent 51%);
+  }
+  .hairline-glow {
+    background: linear-gradient(90deg, transparent, #ffffff73, #ffffff73, transparent);
+    opacity: 0.2;
+    height: 1px;
+  }
+
+  /* Subtle looping life inside the Code carousel mock */
+  .code-ghost-line {
+    animation: code-ghost 7s var(--ease-brand-out) infinite;
+  }
+  .code-reply {
+    animation: code-reply-in 7s ease-in-out infinite;
+  }
+  @keyframes code-ghost {
+    0%,
+    45% {
+      opacity: 0;
+    }
+    60%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes code-reply-in {
+    0%,
+    20% {
+      opacity: 0.35;
+    }
+    40%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .code-ghost-line,
+    .code-reply {
+      animation: none;
+      opacity: 1;
+    }
+  }
+}
