@@ -36,6 +36,8 @@ export function EmailCtaForm({ formId }: { formId: string }) {
   return (
     <form
       onSubmit={handleSubmit}
+      action="https://github.com/signup"
+      method="get"
       aria-label="Sign up for GitHub"
       noValidate
       className="flex w-full flex-col items-start gap-4 md:w-auto md:flex-row md:items-end"
